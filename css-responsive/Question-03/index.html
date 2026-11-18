@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Cards with Media Queries</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      padding: 2rem;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #2c3e50;
+    }
+
+    /* Flexbox Container */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px; /* Equal spacing between cards */
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Card Styling */
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      
+      /* Default Layout: Desktop (4 columns) 
+         Calculation: (100% - total gaps) / 4 items -> (100% - 60px) / 4 */
+      flex: 1 1 calc(25% - 15px);
+      min-width: 200px;
+
+      /* Smooth transition for background color hover */
+      transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card h3 {
+      margin-bottom: 0.75rem;
+      color: #1a1a1a;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    /* Change background color on hover */
+    .card:hover {
+      background-color: #e3f2fd; /* Light blue accent on hover */
+      transform: translateY(-4px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Media Query for Tablet (max-width: 900px): 2 columns */
+    @media (max-width: 900px) {
+      .card {
+        /* Calculation: (100% - 1 gap) / 2 items -> (100% - 20px) / 2 */
+        flex: 1 1 calc(50% - 10px);
+      }
+    }
+
+    /* Media Query for Mobile (max-width: 600px): 1 column */
+    @media (max-width: 600px) {
+      .card {
+        /* Full width for 1 column layout */
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Responsive Card Layout</h1>
+
+  <div class="card-container">
+    <div class="card">
+      <h3>Card Title One</h3>
+      <p>This is a flexible card component demonstrating desktop layout styling with equal padding and spacing.</p>
+    </div>
+    <div class="card">
+      <h3>Card Title Two</h3>
+      <p>Hover over this card to watch the background color change smoothly along with a subtle lift effect.</p>
+    </div>
+    <div class="card">
+      <h3>Card Title Three</h3>
+      <p>The layout automatically rearranges itself to 2 columns on tablets and 1 column on mobile screens.</p>
+    </div>
+    <div class="card">
+      <h3>Card Title Four</h3>
+      <p>Built completely with modern Flexbox properties and clean media queries for robust performance.</p>
+    </div>
+  </div>
+
+</body>
+</html>

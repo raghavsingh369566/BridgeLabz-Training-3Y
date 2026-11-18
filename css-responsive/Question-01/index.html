@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Image Filter Gallery</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f4f4f9;
+      color: #333;
+      padding: 2rem;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    /* CSS Grid Layout */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Card & Caption Styling */
+    .gallery-item {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      /* Smooth transition when removing the filter */
+      transition: filter 0.4s ease;
+    }
+
+    .gallery-item figcaption {
+      padding: 0.85rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Individual CSS Filters */
+    .filter-blur {
+      filter: blur(4px);
+    }
+
+    .filter-grayscale {
+      filter: grayscale(100%);
+    }
+
+    .filter-sepia {
+      filter: sepia(100%);
+    }
+
+    .filter-brightness {
+      filter: brightness(50%);
+    }
+
+    .filter-contrast {
+      filter: contrast(200%);
+    }
+
+    .filter-hue {
+      filter: hue-rotate(180deg);
+    }
+
+    /* Remove Filter on Hover */
+    .gallery-item:hover img {
+      filter: none;
+    }
+
+    /* Single Column Layout below 600px */
+    @media (max-width: 599px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>CSS Filter Image Gallery</h1>
+
+  <div class="gallery">
+    <figure class="gallery-item">
+      <img src="https://picsum.photos/id/1018/400/300" alt="Mountain landscape" class="filter-blur">
+      <figcaption>Blur Filter (4px)</figcaption>
+    </figure>
+
+    <figure class="gallery-item">
+      <img src="https://picsum.photos/id/1015/400/300" alt="River valley" class="filter-grayscale">
+      <figcaption>Grayscale Filter (100%)</figcaption>
+    </figure>
+
+    <figure class="gallery-item">
+      <img src="https://picsum.photos/id/1019/400/300" alt="Ocean waves" class="filter-sepia">
+      <figcaption>Sepia Filter (100%)</figcaption>
+    </figure>
+
+    <figure class="gallery-item">
+      <img src="https://picsum.photos/id/1036/400/300" alt="Snowy peaks" class="filter-brightness">
+      <figcaption>Brightness Filter (50%)</figcaption>
+    </figure>
+
+    <figure class="gallery-item">
+      <img src="https://picsum.photos/id/1039/400/300" alt="Waterfall in forest" class="filter-contrast">
+      <figcaption>Contrast Filter (200%)</figcaption>
+    </figure>
+
+    <figure class="gallery-item">
+      <img src="https://picsum.photos/id/1043/400/300" alt="Autumn forest" class="filter-hue">
+      <figcaption>Hue-Rotate Filter (180deg)</figcaption>
+    </figure>
+  </div>
+
+</body>
+</html>
