@@ -1,0 +1,16 @@
+
+/* Hero section styling */
+.hero-section {
+    background: linear-gradient(135deg, #141e30, #243b55);
+    padding: 120px 20px;
+    min-height: 450px;
+}
+
+/* Smooth hover effect */
+.btn {
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}

@@ -1,0 +1,17 @@
+
+/* Page background */
+body {
+    background-color: #fffaf3;
+}
+
+/* Table styling */
+.table {
+    vertical-align: middle;
+}
+
+/* Food image */
+figure img {
+    max-height: 400px;
+    width: 100%;
+    object-fit: cover;
+}

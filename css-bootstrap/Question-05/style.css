@@ -1,0 +1,53 @@
+
+/* Custom Bootstrap Theme Variables */
+:root {
+    --bs-primary: #6c4ab6;
+    --bs-primary-rgb: 108, 74, 182;
+
+    --bs-font-sans-serif: 'Poppins', sans-serif;
+}
+
+/* Apply custom font */
+body {
+    font-family: var(--bs-font-sans-serif);
+    background-color: #f8f6fc;
+}
+
+/* Custom navbar */
+.custom-navbar {
+    background-color: #24143f;
+}
+
+/* Hero section */
+.hero {
+    background-color: #e9e0fa;
+    color: #24143f;
+}
+
+/* Blog cards */
+.blog-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-7px);
+}
+
+.blog-card img {
+    height: 230px;
+    object-fit: cover;
+}
+
+/* Primary buttons */
+.btn-primary {
+    background-color: #6c4ab6;
+    border-color: #6c4ab6;
+}
+
+.btn-primary:hover {
+    background-color: #51338f;
+    border-color: #51338f;
+}
